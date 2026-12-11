@@ -3,11 +3,28 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Loading…</title>
+  <title>trace-lens</title>
   <link rel="stylesheet" href="./src/style.css" />
 </head>
 <body>
-  <main id="app"></main>
+  <header>
+    <div>
+      <h1>trace-lens</h1>
+      <p class="subtitle">Minimal client-side inspector for LLM &amp; agent traces</p>
+    </div>
+    <div class="controls">
+      <label class="btn" for="file-input">Load JSONL / JSON</label>
+      <input id="file-input" type="file" accept=".jsonl,.json" hidden />
+      <select id="trace-select" aria-label="Select trace"></select>
+    </div>
+  </header>
+
+  <section id="summary" class="summary"></section>
+  <section id="waterfall" class="waterfall" aria-label="Span timeline"></section>
+  <section id="inspector" class="inspector">
+    <p class="muted">Click any span bar to inspect its timing and payload.</p>
+  </section>
+
   <script type="module" src="./src/main.js"></script>
 </body>
 </html>

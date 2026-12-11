@@ -1,2 +1,45 @@
-:root { color-scheme: light dark; font-family: ui-sans-serif, system-ui, sans-serif; }
-body { margin: 2rem auto; max-width: 960px; padding: 0 1rem; line-height: 1.5; }
+:root {
+  color-scheme: light dark;
+  --bg: Canvas;
+  --fg: CanvasText;
+  --muted: GrayText;
+  --border: color-mix(in srgb, CanvasText 15%, transparent);
+  --accent: #2563eb;
+  --error: #dc2626;
+  --surface: color-mix(in srgb, CanvasText 4%, transparent);
+  font-family: ui-sans-serif, system-ui, -apple-system, sans-serif;
+}
+
+body { margin: 2rem auto; max-width: 980px; padding: 0 1rem; line-height: 1.45; }
+body.dragover { outline: 2px dashed var(--accent); outline-offset: -8px; }
+
+header { display: flex; justify-content: space-between; align-items: center; gap: 1rem; flex-wrap: wrap; margin-bottom: 1.5rem; }
+h1 { margin: 0; font-size: 1.4rem; letter-spacing: -0.02em; }
+.subtitle { margin: 0.2rem 0 0; color: var(--muted); font-size: 0.9rem; }
+
+.controls { display: flex; gap: 0.6rem; align-items: center; }
+.btn, select {
+  font: inherit; font-size: 0.85rem; padding: 0.4rem 0.75rem;
+  border: 1px solid var(--border); border-radius: 6px; background: var(--surface); cursor: pointer;
+}
+
+.summary { display: flex; gap: 1.5rem; flex-wrap: wrap; padding: 0.75rem 1rem; border: 1px solid var(--border); border-radius: 8px; margin-bottom: 1rem; font-size: 0.85rem; }
+.summary strong { font-variant-numeric: tabular-nums; }
+
+.waterfall { border: 1px solid var(--border); border-radius: 8px; overflow: hidden; margin-bottom: 1rem; }
+.row {
+  display: grid; grid-template-columns: 200px 1fr 80px; align-items: center; gap: 0.75rem;
+  padding: 0.45rem 0.75rem; border-bottom: 1px solid var(--border); cursor: pointer; font-size: 0.85rem;
+}
+.row:last-child { border-bottom: none; }
+.row:hover, .row.active { background: var(--surface); }
+.span-name { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-family: ui-monospace, monospace; }
+
+.track { position: relative; height: 14px; background: var(--surface); border-radius: 3px; }
+.bar { position: absolute; top: 0; height: 100%; min-width: 3px; border-radius: 3px; background: var(--accent); }
+.bar.error { background: var(--error); }
+.duration { text-align: right; color: var(--muted); font-variant-numeric: tabular-nums; font-family: ui-monospace, monospace; }
+
+.inspector { border: 1px solid var(--border); border-radius: 8px; padding: 0.9rem 1rem; background: var(--surface); }
+.inspector pre { margin: 0.5rem 0 0; overflow-x: auto; font-size: 0.8rem; font-family: ui-monospace, monospace; }
+.muted { color: var(--muted); margin: 0; font-size: 0.85rem; }
