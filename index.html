@@ -15,12 +15,17 @@
     <div class="controls">
       <label class="btn" for="file-input">Load JSONL / JSON</label>
       <input id="file-input" type="file" accept=".jsonl,.json" hidden />
-      <select id="trace-select" aria-label="Select trace"></select>
+      <select id="trace-select" aria-label="Select primary trace"></select>
+      <select id="compare-select" aria-label="Select comparison trace"></select>
+      <label class="toggle">
+        <input id="error-filter" type="checkbox" />
+        Errors only
+      </label>
     </div>
   </header>
 
   <section id="summary" class="summary"></section>
-  <section id="waterfall" class="waterfall" aria-label="Span timeline"></section>
+  <section id="waterfall-grid" class="waterfall-grid"></section>
   <section id="inspector" class="inspector">
     <p class="muted">Click any span bar to inspect its timing and payload.</p>
   </section>

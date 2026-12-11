@@ -5,30 +5,39 @@
   --muted: GrayText;
   --border: color-mix(in srgb, CanvasText 15%, transparent);
   --accent: #2563eb;
+  --ok: #16a34a;
   --error: #dc2626;
   --surface: color-mix(in srgb, CanvasText 4%, transparent);
   font-family: ui-sans-serif, system-ui, -apple-system, sans-serif;
 }
 
-body { margin: 2rem auto; max-width: 980px; padding: 0 1rem; line-height: 1.45; }
+body { margin: 2rem auto; max-width: 1120px; padding: 0 1rem; line-height: 1.45; }
 body.dragover { outline: 2px dashed var(--accent); outline-offset: -8px; }
 
 header { display: flex; justify-content: space-between; align-items: center; gap: 1rem; flex-wrap: wrap; margin-bottom: 1.5rem; }
 h1 { margin: 0; font-size: 1.4rem; letter-spacing: -0.02em; }
 .subtitle { margin: 0.2rem 0 0; color: var(--muted); font-size: 0.9rem; }
 
-.controls { display: flex; gap: 0.6rem; align-items: center; }
-.btn, select {
+.controls { display: flex; gap: 0.6rem; align-items: center; flex-wrap: wrap; }
+.btn, select, .toggle {
   font: inherit; font-size: 0.85rem; padding: 0.4rem 0.75rem;
   border: 1px solid var(--border); border-radius: 6px; background: var(--surface); cursor: pointer;
 }
+.toggle { display: inline-flex; align-items: center; gap: 0.4rem; user-select: none; }
 
-.summary { display: flex; gap: 1.5rem; flex-wrap: wrap; padding: 0.75rem 1rem; border: 1px solid var(--border); border-radius: 8px; margin-bottom: 1rem; font-size: 0.85rem; }
+.summary { display: flex; gap: 1.25rem; flex-wrap: wrap; padding: 0.75rem 1rem; border: 1px solid var(--border); border-radius: 8px; margin-bottom: 1rem; font-size: 0.85rem; }
 .summary strong { font-variant-numeric: tabular-nums; }
+.delta-up { color: var(--error); }
+.delta-down { color: var(--ok); }
 
-.waterfall { border: 1px solid var(--border); border-radius: 8px; overflow: hidden; margin-bottom: 1rem; }
+.waterfall-grid { display: grid; grid-template-columns: 1fr; gap: 1rem; margin-bottom: 1rem; }
+.waterfall-grid.split { grid-template-columns: repeat(auto-fit, minmax(380px, 1fr)); }
+
+.waterfall-panel { border: 1px solid var(--border); border-radius: 8px; overflow: hidden; }
+.panel-title { padding: 0.5rem 0.75rem; font-size: 0.8rem; font-weight: 600; background: var(--surface); border-bottom: 1px solid var(--border); }
+
 .row {
-  display: grid; grid-template-columns: 200px 1fr 80px; align-items: center; gap: 0.75rem;
+  display: grid; grid-template-columns: 160px 1fr 110px; align-items: center; gap: 0.6rem;
   padding: 0.45rem 0.75rem; border-bottom: 1px solid var(--border); cursor: pointer; font-size: 0.85rem;
 }
 .row:last-child { border-bottom: none; }
@@ -38,7 +47,9 @@ h1 { margin: 0; font-size: 1.4rem; letter-spacing: -0.02em; }
 .track { position: relative; height: 14px; background: var(--surface); border-radius: 3px; }
 .bar { position: absolute; top: 0; height: 100%; min-width: 3px; border-radius: 3px; background: var(--accent); }
 .bar.error { background: var(--error); }
-.duration { text-align: right; color: var(--muted); font-variant-numeric: tabular-nums; font-family: ui-monospace, monospace; }
+
+.duration { text-align: right; color: var(--muted); font-variant-numeric: tabular-nums; font-family: ui-monospace, monospace; font-size: 0.8rem; }
+.empty { padding: 1rem; color: var(--muted); font-size: 0.85rem; margin: 0; }
 
 .inspector { border: 1px solid var(--border); border-radius: 8px; padding: 0.9rem 1rem; background: var(--surface); }
 .inspector pre { margin: 0.5rem 0 0; overflow-x: auto; font-size: 0.8rem; font-family: ui-monospace, monospace; }
