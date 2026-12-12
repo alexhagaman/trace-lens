@@ -1,6 +1,6 @@
 :root {
   color-scheme: light dark;
-  --bg: Canvas;
+  --bg: #131314;
   --fg: CanvasText;
   --muted: GrayText;
   --border: color-mix(in srgb, CanvasText 15%, transparent);
