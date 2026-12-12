@@ -27,6 +27,7 @@ def adapt_span(raw: dict[str, Any], idx: int = 0) -> dict[str, Any]:
         "status": str(raw.get("status", "ok")),
     }
 
+
 def normalize_trace_spans(
     raw_spans: Iterable[dict[str, Any]],
 ) -> Iterator[dict[str, Any]]:
@@ -37,14 +38,16 @@ def normalize_trace_spans(
         trace_id = str(span.get("trace_id", "unknown"))
         start_ms = float(span.get("start_ms", 0.0))
         end_ms = float(span.get("end_ms", start_ms))
-        grouped[trace_id].append({
-            "span_id": span["span_id"],
-            "parent_id": span.get("parent_id"),
-            "name": span.get("name", "unnamed"),
-            "duration_ms": round(max(0.0, end_ms - start_ms), 3),
-            "tokens": int(span.get("tokens", 0)),
-            "status": span.get("status", "ok"),
-        })
+        grouped[trace_id].append(
+            {
+                "span_id": span["span_id"],
+                "parent_id": span.get("parent_id"),
+                "name": span.get("name", "unnamed"),
+                "duration_ms": round(max(0.0, end_ms - start_ms), 3),
+                "tokens": int(span.get("tokens", 0)),
+                "status": span.get("status", "ok"),
+            }
+        )
 
     for trace_id, spans in grouped.items():
         spans.sort(key=lambda s: s["span_id"])
@@ -55,6 +58,7 @@ def normalize_trace_spans(
             "span_count": len(spans),
             "spans": spans,
         }
+
 
 def diff_traces(
     baseline: dict[str, Any],
@@ -82,6 +86,7 @@ def diff_traces(
         "span_deltas": span_deltas,
     }
 
+
 def main(argv: Sequence[str] | None = None) -> None:
     parser = argparse.ArgumentParser(description="Normalize trace logs to JSONL.")
     parser.add_argument("input", type=Path, help="Input JSONL trace file")
@@ -89,9 +94,7 @@ def main(argv: Sequence[str] | None = None) -> None:
     args = parser.parse_args(argv)
 
     raw = [
-        json.loads(line)
-        for line in args.input.read_text().splitlines()
-        if line.strip()
+        json.loads(line) for line in args.input.read_text().splitlines() if line.strip()
     ]
     traces = list(normalize_trace_spans(raw))
     args.output.write_text("\n".join(json.dumps(t) for t in traces) + "\n")
