@@ -1,16 +1,24 @@
 :root {
   --bg: #131314;
-  --fg: CanvasText;
-  --muted: GrayText;
-  --border: color-mix(in srgb, CanvasText 15%, transparent);
-  --accent: #2563eb;
-  --ok: #16a34a;
-  --error: #dc2626;
-  --surface: color-mix(in srgb, CanvasText 4%, transparent);
+  --fg: #E3E3E3;
+  --muted: #C4C7C5;
+  --border: #444746;
+  --accent: #00BCD4;
+  --ok: #7FFFD4;
+  --error: #FF6633;
+  --surface: #2B2D30;
   font-family: ui-sans-serif, system-ui, -apple-system, sans-serif;
 }
 
-body { margin: 2rem auto; max-width: 1120px; padding: 0 1rem; line-height: 1.45; }
+body {
+  margin: 2rem auto;
+  max-width: 1120px;
+  padding: 0 1rem;
+  line-height: 1.45;
+  background: var(--bg);
+  color: var(--fg);
+}
+
 body.dragover { outline: 2px dashed var(--accent); outline-offset: -8px; }
 
 header { display: flex; justify-content: space-between; align-items: center; gap: 1rem; flex-wrap: wrap; margin-bottom: 1.5rem; }
