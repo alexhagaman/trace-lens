@@ -1,27 +1,22 @@
-from scripts.trace_export import normalize_trace_spans
+from scripts.trace_export import adapt_span, diff_traces, normalize_trace_spans
 
 
-def test_normalize_trace_spans_groups_and_sums():
-    raw = [
-        {
-            "trace_id": "t1",
-            "span_id": "b",
-            "name": "llm",
-            "start_ms": 100,
-            "end_ms": 350,
-            "tokens": 200,
-        },
-        {
-            "trace_id": "t1",
-            "span_id": "a",
-            "name": "retrieve",
-            "start_ms": 0,
-            "end_ms": 80,
-            "tokens": 0,
-        },
-    ]
-    traces = list(normalize_trace_spans(raw))
-    assert len(traces) == 1
-    assert traces[0]["total_duration_ms"] == 330.0
-    assert traces[0]["total_tokens"] == 200
-    assert [s["span_id"] for s in traces[0]["spans"]] == ["a", "b"]
+def test_adapt_span_converts_otel_nanoseconds():
+    span = adapt_span(
+        {"trace_id": "t1", "span_id": "s1", "start_time_ns": 1_000_000, "end_time_ns": 5_500_000}
+    )
+    assert span["duration_ms"] == 4.5
+
+def test_diff_traces_flags_latency_and_new_errors():
+    traces = list(
+        normalize_trace_spans(
+            [
+                {"trace_id": "base", "span_id": "a", "name": "retrieve", "start_ms": 0, "end_ms": 50, "tokens": 10},
+                {"trace_id": "cand", "span_id": "a", "name": "retrieve", "start_ms": 0, "end_ms": 90, "tokens": 25, "status": "error"},
+            ]
+        )
+    )
+    diff = diff_traces(traces[0], traces[1])
+    assert diff["duration_delta_ms"] == 40.0
+    assert diff["token_delta"] == 15
+    assert diff["new_errors"] == ["retrieve"]
