@@ -1,4 +1,5 @@
 :root {
+  color-scheme: dark;
   --bg: #131314;
   --fg: #E3E3E3;
   --muted: #C4C7C5;
@@ -28,7 +29,7 @@ h1 { margin: 0; font-size: 1.4rem; letter-spacing: -0.02em; }
 .controls { display: flex; gap: 0.6rem; align-items: center; flex-wrap: wrap; }
 .btn, select, .toggle {
   font: inherit; font-size: 0.85rem; padding: 0.4rem 0.75rem;
-  border: 1px solid var(--border); border-radius: 6px; background: var(--surface); cursor: pointer;
+  border: 1px solid var(--border); border-radius: 6px; background: var(--surface); color: var(--fg); cursor: pointer;
 }
 .toggle { display: inline-flex; align-items: center; gap: 0.4rem; user-select: none; }
 
