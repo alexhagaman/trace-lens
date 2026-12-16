@@ -3,9 +3,9 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
   <title>trace-lens</title>
   <link rel="stylesheet" href="./src/style.css" />
-  <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
 </head>
 <body>
   <header>
@@ -16,6 +16,10 @@
     <div class="controls">
       <label class="btn" for="file-input">Load JSONL / JSON</label>
       <input id="file-input" type="file" accept=".jsonl,.json" hidden />
+      <select id="preset-select" aria-label="Select preset dataset">
+        <option value="rag">Preset: RAG Latency Spike</option>
+        <option value="retry">Preset: Agent Retry Loop</option>
+      </select>
       <select id="trace-select" aria-label="Select primary trace"></select>
       <select id="compare-select" aria-label="Select comparison trace"></select>
       <label class="toggle">
@@ -25,10 +29,15 @@
     </div>
   </header>
 
+  <section class="filter-bar">
+    <input id="span-search" type="search" placeholder="Filter spans by name (press / to focus)" aria-label="Filter spans by name" />
+    <span class="hint">Keys: <code>/</code> search · <code>↑</code>/<code>↓</code> step spans · <code>Esc</code> clear</span>
+  </section>
+
   <section id="summary" class="summary"></section>
   <section id="waterfall-grid" class="waterfall-grid"></section>
   <section id="inspector" class="inspector">
-    <p class="muted">Click any span bar to inspect its timing and payload.</p>
+    <p class="muted">Click any span bar (or use ↑/↓) to inspect its timing and payload.</p>
   </section>
 
   <script type="module" src="./src/main.js"></script>
